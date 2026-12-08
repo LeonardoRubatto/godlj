@@ -1,12 +1,51 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Carte — Le Grand Oral de la Jeunesse</title>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carte — Le Grand Oral de la Jeunesse</title>
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#F4F1EA">
-  <meta name="description" content="Carte — Le Grand Oral de la Jeunesse">
+  <meta name="description" content="Le débat près de chez vous : rediffusion en direct dans des cafés-débats, des établissements et des associations partout en France. Trouvez une ville et ses organisateurs.">
   <!-- TODO domaine : contenu/site.json → canonical, og:url, plan du site et adresses absolues des aperçus -->
   <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Le Grand Oral de la Jeunesse">
-  <meta property="og:title" content="Carte — Le Grand Oral de la Jeunesse"><meta property="og:description" content="Carte — Le Grand Oral de la Jeunesse">
+  <meta property="og:title" content="Carte — Le Grand Oral de la Jeunesse"><meta property="og:description" content="Le débat près de chez vous : rediffusion en direct dans des cafés-débats, des établissements et des associations partout en France. Trouvez une ville et ses organisateurs.">
   <meta property="og:image" content="assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Le Grand Oral de la Jeunesse : les candidats débattent face aux questions de la jeunesse, vendredi 15 janvier 2027 à 19 h, La Villette, Paris">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Carte — Le Grand Oral de la Jeunesse"><meta name="twitter:description" content="Carte — Le Grand Oral de la Jeunesse"><meta name="twitter:image" content="assets/og.png">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Carte — Le Grand Oral de la Jeunesse"><meta name="twitter:description" content="Le débat près de chez vous : rediffusion en direct dans des cafés-débats, des établissements et des associations partout en France. Trouvez une ville et ses organisateurs."><meta name="twitter:image" content="assets/og.png">
   <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="carte-module.css"><link rel="stylesheet" href="directions.css"><link rel="stylesheet" href="pages.css"><script src="evenement.js" defer></script><script src="directions.js" defer></script><script src="carte-module.js" defer></script></head><body class="interior carte-page"><a class="skip" href="#contenu">Aller au contenu</a><header class="header"><a class="home-link" href="index.html"><img src="assets/logo.svg" alt="Le Grand Oral de la Jeunesse" width="2427" height="630"></a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation" type="button">Menu</button><nav id="navigation" aria-label="Navigation principale"><a href="mission.html">Notre mission</a><a href="carte.html" aria-current="page">Carte</a><a href="partenaires.html">Partenaires</a><a href="associations.html">Associations</a><a href="presse.html">Presse</a><a href="contact.html">Contact</a></nav></header><main id="contenu"><section class="page-intro wrap"><h1>Le débat près de chez vous</h1><p class="lede">Rediffusion en direct dans des cafés-débats, des établissements et des associations partout en France. Clique sur une ville pour voir le lieu et contacter les organisateurs.</p></section><section class="wrap map-page"><div data-map><noscript><a href="mailto:coordination@meridiofrance.org">coordination@meridiofrance.org</a></noscript></div></section><section class="invitation wrap" data-before-event><h2>Organiser une rediffusion</h2><p>Votre ville, votre établissement ou votre association peut rediffuser le débat. Contactez-nous.</p><a class="action" href="contact.html#rediffusion"><span>Contactez-nous</span></a></section></main><footer class="footer"><a class="footer-brand" href="index.html"><img src="assets/logo.svg" alt="Le Grand Oral de la Jeunesse" width="2427" height="630" loading="lazy"></a><nav aria-label="Pied de page"><a href="carte.html">Carte</a><a href="partenaires.html">Partenaires</a><a href="associations.html">Associations</a><a href="presse.html">Presse</a><a href="contact.html">Contact</a><a href="mentions.html">Mentions légales et confidentialité</a></nav><div class="footer-contact"><a href="mailto:legrandoraldelajeunesse@gmail.com">legrandoraldelajeunesse@gmail.com</a><a href="mailto:rejoignezlegoj@gmail.com">rejoignezlegoj@gmail.com</a><a href="https://www.instagram.com/le_grand_oral_de_la_jeunesse/">Instagram</a><a href="https://telaventis.fr">Site conçu par Telaventis</a></div></footer></body></html>
+  <link rel="stylesheet" href="carte-module.css">
+  <link rel="stylesheet" href="goj.css">
+  <script src="carte-module.js" defer></script>
+  <script src="evenement.js" defer></script><script src="salle.js" defer></script><script src="goj.js" defer></script>
+</head>
+<body class="p-carte">
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header class="tete">
+    <a class="marque" href="index.html"><img src="assets/logo.svg" alt="Le Grand Oral de la Jeunesse, accueil" width="2427" height="630"></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+    <nav id="navigation" aria-label="Navigation principale"><a href="mission.html">Notre mission</a><a href="carte.html" aria-current="page">Carte</a><a href="partenaires.html">Partenaires</a><a href="associations.html">Associations</a><a href="presse.html">Presse</a><a href="contact.html">Contact</a></nav>
+  </header>
+  <main id="contenu">
+    <section class="carte-scene carte-seule" aria-labelledby="titre-carte">
+      <div class="carte-titre"><h1 id="titre-carte">Le débat près de chez vous</h1><p>Rediffusion en direct dans des cafés-débats, des établissements et des associations partout en France. Clique sur une ville pour voir le lieu et contacter les organisateurs.</p></div>
+      <div data-map><noscript><a href="mailto:coordination@meridiofrance.org">coordination@meridiofrance.org</a></noscript></div>
+    </section>
+    <section class="appels" data-before-event aria-label="Participer">
+      <a class="appel appel-nuit" href="contact.html#rediffusion"><span class="appel-titre">Organiser une rediffusion</span><span class="appel-texte">Votre ville, votre établissement ou votre association peut rediffuser le débat.</span><span class="appel-lien">Contactez-nous</span></a>
+      <a class="appel appel-rouge" href="contact.html#ambassadeurs"><span class="appel-titre">Devenir ambassadeur</span><span class="appel-texte">Relayez le débat dans votre école, vos réseaux, votre ville.</span><span class="appel-lien">Rejoignez-nous</span></a>
+    </section>
+  </main>
+  <footer class="pied">
+    <div class="pied-haut">
+      <a class="pied-marque" href="index.html"><img src="assets/logo-blanc.svg" alt="Le Grand Oral de la Jeunesse, accueil" width="2427" height="630" loading="lazy"></a>
+      <p class="pied-rdv" data-before-event><strong>Vendredi 15&nbsp;janvier 2027, 19&nbsp;h</strong> <span>La Villette, Paris. En direct sur Public Sénat et LCP.</span></p>
+    </div>
+    <div class="pied-cols">
+      <nav aria-label="Pied de page"><p>Le site</p><a href="mission.html">Notre mission</a><a href="carte.html">Carte</a><a href="partenaires.html">Partenaires</a><a href="associations.html">Associations</a><a href="presse.html">Presse</a><a href="contact.html">Contact</a></nav>
+      <div><p>Écrire</p><a href="mailto:legrandoraldelajeunesse@gmail.com">legrandoraldelajeunesse@gmail.com</a><a href="mailto:rejoignezlegoj@gmail.com">rejoignezlegoj@gmail.com</a></div>
+      <div><p>Suivre</p><a href="https://www.instagram.com/le_grand_oral_de_la_jeunesse/">Instagram</a></div>
+    </div>
+    <a class="credit" href="https://telaventis.fr" target="_blank" rel="noopener"><span>Site conçu par</span> <strong>Telaventis</strong></a>
+    <div class="pied-bas"><a href="mentions.html">Mentions légales et confidentialité</a><p>© 2026 Le Grand Oral de la Jeunesse</p></div>
+  </footer>
+</body>
+</html>

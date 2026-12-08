@@ -221,7 +221,8 @@ mark { background: linear-gradient(var(--rouge), var(--rouge)) 0 56% / 100% 72% 
 .groupe-role ul { display: flex; align-items: center; justify-content: center; gap: clamp(24px, 3vw, 52px); }
 .groupe-role a { display: grid; place-items: center; height: clamp(76px, 7.4vw, 124px); }
 .groupe-role img { width: auto; max-width: min(40vw, 300px); height: calc(clamp(50px, 5.2vw, 90px) * var(--k)); object-fit: contain; transition: rotate 400ms var(--courbe), translate 400ms var(--courbe); }
-.groupe-role a:is(:hover, :focus-visible) img { translate: 0 -6px; rotate: -1.5deg; }
+.groupe-role a:focus-visible img { translate: 0 -6px; rotate: -1.5deg; }
+@media (hover: hover) { .groupe-role a:hover img { translate: 0 -6px; rotate: -1.5deg; } }
 .groupe-role > p { align-self: stretch; padding-top: 10px; border-top: 2px solid var(--noir); font-size: 14px; font-weight: 700; line-height: 1.3; text-align: center; }
 .bande-titre { max-width: 1440px; margin: clamp(30px, 4vw, 60px) auto 12px; padding: 0 var(--bord); font-size: clamp(16px, 1.3vw, 21px); font-weight: 700; }
 /* Comme les fondatrices de « Notre histoire » : chaque logo tombe à sa place, l'un après l'autre, puis son rôle se trace */
@@ -242,7 +243,8 @@ mark { background: linear-gradient(var(--rouge), var(--rouge)) 0 56% / 100% 72% 
 .bande .relire .i-lire, .bande .en-pause .i-pause { display: none; }
 .bande .en-pause .i-lire { display: block; }
 .anime .bande-piste { animation: defiler 70s linear infinite; }
-.anime .bande:is(.arret, :hover) .bande-piste { animation-play-state: paused; }
+.anime .bande.arret .bande-piste { animation-play-state: paused; }
+@media (hover: hover) { .anime .bande:hover .bande-piste { animation-play-state: paused; } }  /* au toucher, :hover reste collé : la bande ne repartirait plus */
 @keyframes defiler { to { transform: translateX(-50%); } }
 html:not(.anime) .bande-piste { width: auto; }
 html:not(.anime) .bande ul { flex-wrap: wrap; justify-content: center; }
@@ -272,7 +274,7 @@ html:not(.anime) .bande :is(ul[aria-hidden], .relire) { display: none; }
 .pied a:hover { text-decoration-color: currentColor; }
 .pied-bas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 30px; padding: 8px 0 14px; border-top: 1px solid #ffffff30; font-size: 14px; }
 .credit { display: flex; flex-direction: column; align-items: center; gap: 2px; width: fit-content; min-height: 44px; margin: 0 auto; padding: clamp(26px, 3vw, 44px) 0; text-decoration: none; }
-.credit span { font-size: 13px; letter-spacing: .02em; opacity: .6; }
+.credit span { font-size: 14px; letter-spacing: .02em; opacity: .6; }
 .credit strong { font-size: clamp(26px, 2.4vw, 38px); letter-spacing: -.045em; line-height: 1.1; background: linear-gradient(118deg, #fff 0 50%, transparent 50%) 0 0 / 260% 100% no-repeat, url('assets/telaventis-texture.webp') 50% 60% / cover; -webkit-background-clip: text; background-clip: text; color: transparent; transition: background-position 900ms var(--courbe); }
 .credit:is(:hover, :focus-visible) strong { background-position: 100% 0, 50% 60%; }  /* la pierre bleue du T de Telaventis monte en diagonale, comme dans son logotype */
 .pied-bas p { display: flex; align-items: center; min-height: 44px; opacity: .6; }
@@ -351,7 +353,7 @@ html:not(.anime) .bande :is(ul[aria-hidden], .relire) { display: none; }
 .histoire h2 { font-size: clamp(40px, 5.4vw, 92px); line-height: .95; }
 .histoire .debut { flex: none; width: clamp(210px, 21vw, 330px); color: var(--rouge); font-size: clamp(19px, 1.8vw, 29px); }
 .histoire .debut .o { scale: -1 1; fill: none; stroke: var(--rouge); stroke-width: 8; }
-.histoire .debut span { max-width: 62%; translate: -3% 0; }
+.histoire .debut span { max-width: 70%; translate: -3% 0; text-wrap: balance; }
 .fondatrices { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(28px, 4vw, 64px) clamp(28px, 6vw, 104px); margin: clamp(56px, 6vw, 100px) 0 clamp(48px, 5vw, 80px); }
 .fondatrices img { width: auto; max-width: 74vw; height: calc(clamp(104px, 12.4vw, 200px) * var(--k)); object-fit: contain; }
 .anime .fondatrices li { transition: transform 700ms var(--courbe), opacity 250ms var(--courbe); }
@@ -441,7 +443,8 @@ html:not(.anime) .bande :is(ul[aria-hidden], .relire) { display: none; }
   .tete nav a { width: fit-content; min-height: 54px; font-size: 24px; }
   .menu { display: block; }
   .tete { height: 64px; }
-  .tete nav { inset: 64px 0 auto; }
+  .tete nav { inset: 64px 0 auto; height: calc(100svh - 64px); overflow-y: auto; border-top: 1px solid color-mix(in srgb, var(--noir) 14%, transparent); }  /* menu ouvert : tout l'écran, rien de la page ne se mêle aux liens */
+  html:has(.tete.ouvert) { overflow: hidden; }
   .marque { width: 138px; }
   .anime .p-index .marque { transform-origin: 0 calc(50% - 138px * 630 / 2427 / 2); }
   .carte-scene { min-height: 100svh; padding: 76px 20px 40px; }
@@ -485,10 +488,14 @@ html:not(.anime) .bande :is(ul[aria-hidden], .relire) { display: none; }
   .appels { flex-direction: column; }
   .appel { padding-block: 44px 32px; }
   .pied-haut, .pied-cols { grid-template-columns: 1fr; }
+  .pied { padding-top: 44px; }
+  .pied-haut { gap: 22px; padding-bottom: 30px; }
+  .pied-marque { width: 220px; }
+  .pied-cols { gap: 16px; padding-block: 22px; }
   .pied-bas { flex-direction: column; }
 
-  .entree-titre { top: calc(20svh + min(22.4vw, 34svh)); flex-direction: column; align-items: start; justify-content: center; gap: 0; }
-  .entree-titre h1 { font-size: 14.5vw; }
+  .entree-titre { top: calc(20svh + min(22.4vw, 34svh)); flex-direction: column; align-items: start; justify-content: start; gap: 0; padding-top: 6svh; }
+  .entree-titre h1 { font-size: min(14.5vw, 11svh); }  /* téléphone en paysage : le titre ne monte plus sur le logo */
   .entree-titre p { margin-top: 18px; padding: 0; font-size: 17px; }
   .entree-parole { font-size: clamp(32px, 9.4vw, 60px); }
   .entree-parole span { font-size: .68em; }
@@ -506,17 +513,18 @@ html:not(.anime) .bande :is(ul[aria-hidden], .relire) { display: none; }
   .f1 { align-self: end; padding-bottom: 14px; }
   .f2 { padding-top: 14px; }
   .f3 { grid-area: 3 / 1; justify-self: start; padding-top: 14px; font-size: 12vw; transform-origin: 0 50%; }
-  .format { display: block; }
+  .format { display: block; overflow: clip; }
   .format-salle { position: sticky; z-index: 2; top: 0; margin: 0 -20px; padding: 58px 0 6px; background: var(--noir); }
+  .format-salle::after { content: ''; position: absolute; inset: 100% 0 auto; height: 44px; background: linear-gradient(var(--noir), transparent); pointer-events: none; }  /* le texte passe sous la salle en fondu, pas coupé net */
   .format canvas { position: static; height: 54vw; }
   .format .etapes { padding: 0 0 16svh; }
-  .format .etapes > div { align-content: start; gap: 12px; min-height: 60svh; padding-top: 34px; }
+  .format .etapes > div { align-content: start; gap: 12px; min-height: 40svh; padding-top: 34px; }
   .format h3 .compteur { font-size: 80px; }
   .format p { font-size: 17px; }
   .histoire-debut { flex-direction: column; align-items: start; gap: 8px; }
   .histoire .debut { align-self: end; }
-  .fondatrices { gap: 40px 9vw; }
-  .fondatrices img { height: calc(104px * var(--k)); }
+  .fondatrices { gap: 28px 8vw; }
+  .fondatrices img { height: calc(70px * var(--k)); }
   .double { font-size: 8vw; }
   .d2 { display: block; }
   .d2 span { display: block; }
@@ -556,8 +564,7 @@ html:not(.anime) .bande :is(ul[aria-hidden], .relire) { display: none; }
 .fenetre { --l: min(23vw, (var(--haut) - 214px) * 1.16); position: absolute; right: clamp(18px, 2.4vw, 44px); top: calc(var(--haut) - var(--l) * .862 - 26px); width: var(--l); aspect-ratio: 258 / 223; transition: width 700ms var(--courbe), top 700ms var(--courbe), rotate 400ms var(--courbe); transform-origin: 8% 96%; }
 .fenetre .o { width: 100%; height: 100%; overflow: visible; }
 .fenetre path { fill: transparent; stroke: var(--creme); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; transition: fill 400ms var(--courbe); }
-.choix summary:hover .fenetre { rotate: -4deg; }
-.choix summary:hover .fenetre path { fill: rgba(255, 255, 255, .14); }
+@media (hover: hover) { .choix summary:hover .fenetre { rotate: -4deg; } .choix summary:hover .fenetre path { fill: rgba(255, 255, 255, .14); } }
 .choix details[open] .fenetre path { fill: rgba(255, 255, 255, .16); }
 .anime .choix .fenetre path { animation: tracer 1300ms var(--courbe) backwards; }
 .anime .choix details:nth-child(2) .fenetre path { animation-delay: 180ms; }
@@ -637,7 +644,7 @@ html:not(.anime) .bande :is(ul[aria-hidden], .relire) { display: none; }
 .courte .plaque.cadre img { height: calc(clamp(50px, 4.6vw, 80px) * var(--k)); }
 .h-nuit { --c: #fff; }
 .h-trait { padding-inline: 0; background: none; border-top: 5px solid var(--noir); }
-.h-trait h3 { box-shadow: inset 0 -.32em color-mix(in srgb, var(--rouge) 22%, transparent); }
+.h-trait h3 { text-decoration: underline .32em color-mix(in srgb, var(--rouge) 26%, transparent); text-underline-offset: -.16em; text-decoration-skip-ink: none; }
 /* Décors légers, chacun dans son coin, jamais deux fois de suite le même */
 .carte-org::after { content: ''; position: absolute; z-index: -1; pointer-events: none; transition: transform 900ms var(--courbe); }
 .d-sieges::after { right: 0; bottom: 0; width: min(46%, 300px); aspect-ratio: 2; background: radial-gradient(circle, var(--c) 1.7px, transparent 2.3px) 0 0 / 13px 13px; -webkit-mask: radial-gradient(farthest-side at 100% 100%, #000 55%, transparent 100%); mask: radial-gradient(farthest-side at 100% 100%, #000 55%, transparent 100%); opacity: .32; }
@@ -648,7 +655,7 @@ html:not(.anime) .bande :is(ul[aria-hidden], .relire) { display: none; }
 .carte-org:is(:hover, :focus-within)::after { transform: translate(-8px, -6px) rotate(-4deg); }
 .anime .carte-org { transition: opacity 500ms var(--courbe), transform 800ms var(--courbe); transition-delay: calc(var(--i) * 70ms); }
 .anime .carte-org:not(.la) { opacity: 0; transform: translateY(46px); }
-.anime .carte-org:focus-within, .anime .echo:focus-within { opacity: 1; transform: none; }  /* atteinte au clavier avant d'être entrée : visible tout de suite */
+.anime .carte-org:focus-within, .anime .echo:focus-within { opacity: 1; transform: none; transition: none; }  /* atteinte au clavier avant d'être entrée : visible tout de suite */
 .anime .carte-org:focus-within .plaque img { opacity: 1; transform: none; }
 .anime .carte-org .plaque img { transition: transform 700ms var(--courbe), opacity 250ms var(--courbe); transition-delay: calc(220ms + var(--i) * 70ms); }
 .anime .carte-org:not(.la) .plaque img { opacity: 0; transform: scale(1.5); }
@@ -729,4 +736,22 @@ html:not(.anime) .entree-parole :is(span, strong) { opacity: 1; transform: none;
 @media (forced-colors: active) {
   .rouleaux { display: none; }
   .compteur .sr { position: static; width: auto; height: auto; clip-path: none; }
+}
+
+/* Carte et Mentions dans la v3 (textes repris de la v2) */
+.carte-titre h1 { font-size: clamp(30px, 3.3vw, 58px); line-height: 1; letter-spacing: -.05em; }
+.texte-legal { max-width: calc(46em + 2 * var(--bord)); padding: 0 var(--bord) clamp(60px, 7vw, 120px); font-size: 18px; line-height: 1.65; }
+.texte-legal h2 { margin: 1.8em 0 .5em; font-size: clamp(24px, 2.2vw, 34px); line-height: 1.1; letter-spacing: -.03em; }
+.texte-legal p + p { margin-top: 1em; }
+.texte-legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.avis { padding: 20px 24px; border-left: 6px solid var(--rouge); background: #fff; }
+@media (max-width: 900px) { .carte-titre h1 { font-size: 32px; } .texte-legal { font-size: 17px; } }
+.p-mentions .presse-tete { display: block; } .p-mentions .presse-tete p { margin-top: 18px; }
+
+/* Revue du 8 décembre (téléphone) */
+.tete.ouvert .marque { transform: none !important; }  /* menu ouvert en haut de l'accueil : le logo reprend sa taille d'en-tête */
+.choix:last-child { margin-bottom: 0; }  /* pas de liseré crème entre la dernière carte et le pied */
+@media (max-width: 900px) {
+  .courte .h-trait { padding-inline: 18px; }  /* même retrait que les cartes voisines */
+  .prise-1 { width: min(54vw, 300px); } .prise-2 { width: min(66vw, 360px); } .prise-3 { width: min(52vw, 290px); } .prise-vide { width: min(58vw, 320px); }
 }

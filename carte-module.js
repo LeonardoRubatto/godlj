@@ -211,6 +211,13 @@
       if (announce) selection.textContent = `${city.name}. ${cityStatus(city)}.`;
     }
 
+    // Téléphone : la fiche est sous la carte ; on l'amène à l'écran quand on touche une ville.
+    function montrerFiche() {
+      if (!matchMedia("(max-width: 900px)").matches || detail.hidden) return;
+      const b = detail.getBoundingClientRect();
+      if (b.top > innerHeight - 160 || b.bottom < 70) detail.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+
     function selectCity(city, announce) {
       selectedId = city?.id;
       showDetails(city, announce);
@@ -270,6 +277,7 @@
             pins.querySelector('[data-pin="ile-de-france"]')?.focus({ preventScroll: true });
           }
           selectCity(pin.members.find(city => city.id === selectedId) || pin.members[0], true);
+          montrerFiche();
         });
         pins.append(button);
         return { pin, button, bubble };
@@ -284,7 +292,7 @@
         const status = document.createElement("small");
         status.textContent = cityStatus(city);
         button.append(name, status);
-        button.addEventListener("click", () => selectCity(city, true));
+        button.addEventListener("click", () => { selectCity(city, true); montrerFiche(); });
         item.append(button);
         list.append(item);
         return { city, button };

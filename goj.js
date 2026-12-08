@@ -9,10 +9,10 @@
 
   // Navigation
   const tete = $('.tete'), menu = $('.menu');
-  const fermer = () => { menu.setAttribute('aria-expanded', 'false'); tete.classList.remove('ouvert'); };
+  const fermer = () => { menu.setAttribute('aria-expanded', 'false'); tete.classList.remove('ouvert'); menu.textContent = 'Menu'; };
   menu.addEventListener('click', () => {
     const ouvert = menu.getAttribute('aria-expanded') !== 'true';
-    menu.setAttribute('aria-expanded', ouvert); tete.classList.toggle('ouvert', ouvert);
+    menu.setAttribute('aria-expanded', ouvert); tete.classList.toggle('ouvert', ouvert); menu.textContent = ouvert ? 'Fermer' : 'Menu';
   });
   addEventListener('keydown', e => { if (e.key === 'Escape' && tete.classList.contains('ouvert')) { fermer(); menu.focus(); } });
   $$('nav a', tete).forEach(a => a.addEventListener('click', fermer));
@@ -111,7 +111,8 @@
   $$('[data-dialogue]').forEach(zone => {
     const voix = $$('video', zone), bouton = $('.relire', zone); let joue = false;
     const etat = oui => { joue = oui; zone.classList.toggle('joue', oui); bouton.setAttribute('aria-label', oui ? 'Mettre les vidéos en pause' : 'Lire les vidéos'); };
-    const lancer = () => { voix.forEach(v => jouer(v)); etat(true); };
+    // L'état suit ce que le navigateur a vraiment fait : si la lecture automatique est refusée (iPhone en économie d'énergie), le symbole lecture reste visible.
+    const lancer = () => { etat(true); Promise.all(voix.map(v => jouer(v))).then(() => { if (voix.every(v => v.paused)) etat(false); }); };
     const arreter = () => { voix.forEach(v => v.pause()); etat(false); };
     // Les vidéos du premier écran tournent en boucle (attribut loop) : elles ne s'arrêtent qu'au clic ou hors de l'écran.
     bouton.addEventListener('click', () => joue ? arreter() : lancer());
