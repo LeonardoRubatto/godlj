@@ -1,0 +1,309 @@
+.goj-map {
+  --map-ink: var(--ink, #16172b);
+  --map-blue: var(--blue, #1b26ac);
+  --map-red: var(--red, #a93237);
+  --map-line: var(--line, #d6daea);
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.25rem, 3vw, 3rem);
+  color: var(--map-ink);
+}
+
+.goj-map [hidden] {
+  display: none;
+}
+
+.goj-map__figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.goj-map__canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 420 / 380;
+}
+
+.goj-map__canvas img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.goj-map__pins {
+  position: absolute;
+  inset: 0;
+}
+
+.goj-map button,
+.goj-map input {
+  font: inherit;
+}
+
+.goj-map :is(button, input, a):focus-visible {
+  outline: 3px solid var(--map-blue);
+  outline-offset: 3px;
+}
+
+.goj-map__pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.goj-map__bubble {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  fill: var(--map-blue);
+  transform-origin: var(--tip-x, 0) var(--tip-y, 0);
+  transition: transform 250ms cubic-bezier(.22, 1, .36, 1), fill 150ms;
+}
+
+.goj-map__pin--main .goj-map__bubble {
+  fill: var(--map-red);
+}
+
+.goj-map__pin span {
+  position: relative;
+  z-index: 1;
+  font-size: .75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.goj-map__pin[aria-pressed="true"],
+.goj-map__pin:hover,
+.goj-map__pin:focus-visible {
+  z-index: 2;
+}
+
+.goj-map__pin:not(:has(span)):is(:hover, :focus-visible, [aria-pressed="true"]) .goj-map__bubble {
+  transform: scale(1.3);
+}
+
+.goj-map__pin:not(.goj-map__pin--main):is(:hover, :focus-visible, [aria-pressed="true"]) .goj-map__bubble {
+  fill: var(--map-ink);
+}
+
+.goj-map__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1rem;
+  row-gap: .15rem;
+  padding: .25rem 0;
+  font-size: .8125rem;
+}
+
+.goj-map__caption > span {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+
+.goj-map__caption > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: .25rem;
+  margin-inline-start: auto;
+  color: #465477;
+  text-underline-offset: .15em;
+}
+
+.goj-map__key {
+  width: .55rem;
+  height: .55rem;
+  border-radius: 50%;
+  background: var(--map-blue);
+}
+
+.goj-map__key--main {
+  background: var(--map-red);
+}
+
+.goj-map__explorer {
+  min-width: 0;
+}
+
+.goj-map__explorer label {
+  display: block;
+  margin-block-end: .45rem;
+  font-weight: 750;
+}
+
+.goj-map__search {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: .7rem .75rem;
+  border: 0;
+  border-bottom: 1px solid #66728d;
+  border-radius: 0;
+  background: transparent;
+  color: var(--map-ink);
+}
+
+.goj-map__scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-start: .45rem;
+  font-size: .875rem;
+}
+
+.goj-map__scope button {
+  min-height: 44px;
+  padding: .25rem;
+  border: 0;
+  background: transparent;
+  color: var(--map-blue);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.goj-map__selection {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goj-map__detail {
+  margin-block-start: clamp(.85rem, 3vw, 2rem);
+  padding-block-end: .6rem;
+}
+
+.goj-map__detail h3 {
+  margin: .15rem 0 .35rem;
+  font-size: clamp(1.55rem, 3vw, 3rem);
+  line-height: 1.08;
+}
+
+.goj-map__detail p {
+  margin: .25rem 0;
+  font-size: .95rem;
+  line-height: 1.45;
+}
+
+.goj-map__detail .goj-map__status {
+  font-size: .8125rem;
+  font-weight: 750;
+  color: var(--map-blue);
+}
+
+.goj-map__detail a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--map-blue);
+  font-size: .9rem;
+  font-weight: 700;
+  text-underline-offset: .15em;
+}
+
+.goj-map__cities {
+  border-block-start: 1px solid var(--map-line);
+}
+
+.goj-map__cities summary {
+  min-height: 44px;
+  padding-block: .6rem;
+  font-size: .92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.goj-map__list {
+  display: block;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--map-line);
+}
+
+.goj-map__list li {
+  margin: 0;
+  border-bottom: 1px solid var(--map-line);
+}
+
+.goj-map__list button {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .5rem .7rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: start;
+}
+
+.goj-map__list button:is(:hover, [aria-pressed="true"]) {
+  background: #e8eeee;
+  color: var(--map-blue);
+}
+
+.goj-map__list button[aria-pressed="true"] {
+  font-weight: 750;
+}
+
+.goj-map__list button:focus-visible {
+  outline-offset: -3px;
+}
+
+.goj-map__list small {
+  flex: none;
+  font-size: .8125rem;
+}
+
+@media (max-width: 700px) {
+  .goj-map {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (forced-colors: active) {
+  .goj-map__pin::before {
+    border-color: ButtonText;
+    background: ButtonFace;
+  }
+
+  .goj-map__pin span {
+  position: relative;
+    color: ButtonText;
+  }
+
+  .goj-map__pin[aria-pressed="true"]::before {
+    outline-color: Highlight;
+  }
+
+  .goj-map__list button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
