@@ -74,6 +74,10 @@
     bubble.firstElementChild.setAttribute("d", `M${b} A${rx} ${ry} 0 1 1 ${a} Q${mid} ${tip} Q${mid} ${b}Z`);
     button.style.setProperty("--tip-x", `${tip[0]}px`);
     button.style.setProperty("--tip-y", `${tip[1]}px`);
+    // La bulle peut être écartée pour rester cliquable ; ce point reste sur la ville.
+    const anchor = bubble.lastElementChild;
+    anchor.setAttribute("cx", tip[0]);
+    anchor.setAttribute("cy", tip[1]);
   }
 
   function placeMarkers(markers, width, height) {
@@ -139,7 +143,7 @@
         </div>
         <figcaption class="goj-map__caption">
           <span><i class="goj-map__key goj-map__key--main"></i> Débat à Paris</span>
-          <span><i class="goj-map__key"></i> Villes recensées</span>
+          <span><i class="goj-map__key"></i> Villes recensées · le point situe la ville</span>
           <a href="https://www.naturalearthdata.com/">Fond Natural Earth</a>
         </figcaption>
       </figure>
@@ -174,7 +178,9 @@
     let listButtons = [];
 
     function updatePlacement() {
-      placeMarkers(markers, canvas.clientWidth, canvas.clientHeight);
+      // clientWidth/Height arrondissent au pixel : garder les dimensions décimales du SVG.
+      const size = getComputedStyle(canvas);
+      placeMarkers(markers, parseFloat(size.width), parseFloat(size.height));
     }
 
     function showDetails(city, announce = false) {
@@ -248,6 +254,10 @@
         bubble.setAttribute("class", "goj-map__bubble");
         bubble.setAttribute("aria-hidden", "true");
         bubble.append(document.createElementNS("http://www.w3.org/2000/svg", "path"));
+        const anchor = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        anchor.setAttribute("class", "goj-map__anchor");
+        anchor.setAttribute("r", "2.5");
+        bubble.append(anchor);
         const button = document.createElement("button");
         button.type = "button";
         button.dataset.pin = pin.id;

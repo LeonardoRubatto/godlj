@@ -80,6 +80,11 @@
   fill: var(--map-red);
 }
 
+.goj-map__anchor {
+  stroke: #fff;
+  stroke-width: 1.5px;
+}
+
 .goj-map__pin span {
   position: relative;
   z-index: 1;

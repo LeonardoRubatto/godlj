@@ -755,3 +755,55 @@ html:not(.anime) .entree-parole :is(span, strong) { opacity: 1; transform: none;
   .courte .h-trait { padding-inline: 18px; }  /* même retrait que les cartes voisines */
   .prise-1 { width: min(54vw, 300px); } .prise-2 { width: min(66vw, 360px); } .prise-3 { width: min(52vw, 290px); } .prise-vide { width: min(58vw, 320px); }
 }
+
+/* Bouton « Je soutiens » : bandeau de l'accueil, bas de « Notre mission » et pop-up (n'existent dans la page que si contenu/site.json donne l'adresse du service).
+   Même grammaire que le reste du site : fond blanc, très gros chiffre bleu en Poppins gras, une barre rouge qui se trace dessous, bouton rouge, filet noir. */
+.soutien { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 36px 7vw; padding: clamp(60px, 7vw, 120px) var(--bord); background: #fff; color: var(--noir); border-top: 5px solid var(--noir); overflow: clip; }
+.soutien[hidden] { display: none; }
+.soutien.a-chiffre { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.soutien-nombre { display: grid; justify-items: start; gap: 14px; margin: 0; }
+.soutien-nombre[hidden] { display: none; }
+.soutien-chiffre { position: relative; display: inline-flex; padding-bottom: .1em; color: var(--bleu); font-size: min(clamp(96px, 15vw, 260px), calc((50vw - var(--bord)) / (var(--lg, 4) * .56))); font-weight: 700; letter-spacing: -.07em; line-height: .95; font-variant-numeric: tabular-nums; }
+.soutien-chiffre::after { content: ''; position: absolute; left: 0; right: .06em; bottom: 0; height: .075em; background: var(--rouge); transform-origin: 0 50%; }
+.soutien-legende { font-size: clamp(19px, 1.9vw, 32px); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+.soutien-corps { display: grid; justify-items: start; gap: 20px; max-width: 28em; }
+.soutien h2 { font-size: clamp(30px, 3.6vw, 60px); line-height: 1; letter-spacing: -.05em; }
+.soutien-texte { font-size: clamp(17px, 1.4vw, 22px); line-height: 1.45; }
+.soutien-merci, .soutien-erreur { font-size: clamp(20px, 1.8vw, 28px); font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+.soutien-merci:focus { outline: none; }  /* focus donné par programme après le clic : le message est lu, il n'est pas une commande */
+.soutien .bouton { --f: var(--rouge); --g: var(--noir); min-height: 56px; padding-inline: 34px; border: 0; font-family: inherit; font-size: 18px; cursor: pointer; }
+.soutien .bouton:disabled { opacity: .7; cursor: progress; }
+/* Pop-up : une carte blanche cernée de noir, ombre dure rouge, posée en bas de l'écran, sans voile ni verrou : la page reste utilisable. */
+.soutien-popup { position: fixed; z-index: 24; right: max(var(--bord), 20px); bottom: 26px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; width: min(400px, calc(100vw - 2 * var(--bord))); padding: 26px 26px 24px; border: 3px solid var(--noir); box-shadow: 9px 9px 0 var(--rouge); }
+.soutien.soutien-popup.a-chiffre { grid-template-columns: minmax(0, 1fr); }
+.soutien-popup:not([hidden]) { animation: soutien-entree 600ms var(--courbe); }
+.soutien-popup:focus { outline: none; }
+.soutien-popup .soutien-corps { display: contents; }
+.soutien-popup h2 { padding-right: 36px; font-size: 30px; }
+.soutien-popup .soutien-nombre { gap: 6px; margin-top: 2px; }
+.soutien-popup .soutien-chiffre { font-size: min(104px, calc(340px / (var(--lg, 4) * .56))); }
+.soutien-popup .soutien-legende { font-size: 19px; }
+.soutien-popup .soutien-texte { font-size: 16px; font-weight: 700; }
+.soutien-popup .bouton { width: 100%; justify-content: center; }
+.soutien-fermer { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--noir); cursor: pointer; }
+.soutien-fermer:hover { background: #05060614; }
+.soutien .bouton:focus-visible, .soutien-fermer:focus-visible { outline: 3px solid var(--bleu); outline-offset: 4px; }
+@keyframes soutien-entree { from { opacity: 0; translate: 0 36px; } }
+@keyframes soutien-trait { from { transform: scaleX(0); } }
+@keyframes soutien-rebond { 40% { scale: 1.05; } }
+.soutien.fini .soutien-chiffre { animation: soutien-rebond 600ms var(--courbe); }
+.soutien.fini .soutien-chiffre::after, .soutien:not(.fini) .soutien-chiffre::after { animation: soutien-trait 700ms 80ms var(--courbe) backwards; }
+@media (max-width: 900px) { .soutien.a-chiffre { grid-template-columns: minmax(0, 1fr); } .soutien-chiffre { font-size: min(clamp(96px, 15vw, 260px), calc((100vw - 2 * var(--bord)) / (var(--lg, 4) * .56))); } }
+@media (max-width: 600px) {
+  .soutien-popup { inset: auto 0 0 0; width: auto; padding: 18px var(--bord) calc(18px + env(safe-area-inset-bottom)); gap: 8px; border-width: 3px 0 0; box-shadow: none; }
+  .soutien-popup h2 { font-size: 24px; }
+  .soutien-popup .soutien-nombre { display: flex; align-items: center; gap: 14px; margin: 0; }
+  .soutien-popup .soutien-chiffre { font-size: min(64px, calc((100vw - 2 * var(--bord) - 150px) / (var(--lg, 4) * .56))); }
+  .soutien-popup .soutien-legende { font-size: 16px; }
+  .soutien-popup .soutien-texte { font-size: 15px; line-height: 1.3; }
+}
+
+/* Formulaires de contact (pièges et messages d'envoi : n'existent que si un formulaire est branché dans contenu/site.json) */
+.piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.envoi-etat { margin-top: 12px; font-weight: 700; }
+.a-fournir { background: #fff3b0; color: inherit; padding: 0 .25em; }
