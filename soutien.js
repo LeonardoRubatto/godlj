@@ -85,7 +85,8 @@
     ouvert = true; precedent = document.activeElement; ecrire(CLE_POPUP);  // « une fois » dès l'ouverture, pas seulement à la fermeture : sinon il revient sur chaque page tant qu'on ne le ferme pas
     removeEventListener('scroll', verifier);
     pop.el.hidden = false; pop.visible = true; animer(pop);
-    if (auClavier) pop.el.focus({ preventScroll: true });  // le focus ne se déplace d'office que pour qui navigue au clavier ; sinon on n'interrompt pas la lecture
+    const saisie = precedent?.matches('input, textarea, select') || precedent?.isContentEditable;
+    if (auClavier && !saisie) pop.el.focus({ preventScroll: true });  // préserver le curseur d'une saisie en cours, notamment sur Contact
     document.addEventListener('keydown', surTouche); document.addEventListener('click', surDehors, true);
   };
   const verifier = () => {
