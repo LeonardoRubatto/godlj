@@ -617,6 +617,9 @@ html:not(.anime) .bande :is(ul[aria-hidden], .relire) { display: none; }
 /* Hero, 15 décembre 2026 : cliquer ou toucher les vidéos ne les arrête plus. Le contrôle de pause (obligatoire : images en mouvement de plus de 5 s) n'est plus qu'un petit bouton dans l'angle, toujours visible et accessible au clavier. */
 .voix .relire { inset: auto 0 0 auto; width: 48px; height: 48px; }
 .voix .relire svg, .joue.voix .relire:not(:focus-visible) svg { opacity: .85; }
+/* Notre mission, 15 décembre 2026 : même règle que le hero, un clic sur la vidéo ne l'arrête plus ; petit bouton de pause dans l'angle de la bulle. */
+.bulle-video .relire { inset: auto 0 0 auto; width: 48px; height: 48px; }
+.bulle-video .relire svg { opacity: .85; }
 
 /* ---------- Mission : le constat, sans bulle vide ---------- */
 .constat-tete { padding: clamp(90px, 10vw, 170px) var(--bord) clamp(10px, 2vw, 40px); }
