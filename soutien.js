@@ -1,22 +1,23 @@
 // Bouton « Je soutiens » : un seul script pour les trois endroits où il apparaît (bandeau de l'accueil, bas de « Notre mission », pop-up).
 // Il parle à un petit service (soutien-service/ dans le dossier du projet). Principes, expliqués dans soutien-service/LISEZ-MOI.md :
 //  - rien ne s'affiche tant que le service n'a pas répondu : jamais de bouton qui ne marche pas ;
-//  - le total n'est montré qu'à partir d'un seuil (contenu/site.json) : un petit chiffre se cache, et sous le seuil les blocs de la page restent cachés (seul le pop-up, sans chiffre, peut s'ouvrir) ;
+//  - le nombre affiché est « vues + soutiens » : le service ajoute lui-même la base de départ (720 000 vues Instagram) au total des clics ; plus de seuil depuis le 15 décembre 2026 ;
+//    si le service ne renvoie pas cette base (ancienne version non redéployée), rien ne s'affiche : jamais un « 1 » à la place de 720 000 ;
+//  - le nombre se rafraîchit seul toutes les 60 s tant que l'onglet est visible (compteur vivant), sans jamais reculer ;
 //  - un seul soutien compté par personne : un clic à un endroit remplace le bouton partout (bandeau, bas de Mission, pop-up) ;
 //  - le pop-up : une seule fois par visiteur, après un temps de défilement, jamais tant qu'on voit déjà le bouton dans la page ;
 //  - aucun cookie, aucun nom, aucune donnée personnelle ici.
 (() => {
   const blocs = [...document.querySelectorAll('[data-soutien]')];
   if (!blocs.length) return;
-  const api = blocs[0].dataset.api, seuil = Number(blocs[0].dataset.seuil) || 0;
+  const api = blocs[0].dataset.api;
   const calme = matchMedia('(prefers-reduced-motion: reduce)');
   const CLE = 'goj-soutien', CLE_POPUP = 'goj-soutien-popup';
   const lire = k => { try { return localStorage.getItem(k) === '1'; } catch { return false; } };
   const ecrire = k => { try { localStorage.setItem(k, '1'); } catch { /* navigation privée : tant pis, le service limite déjà */ } };
   const stockageOk = () => { try { localStorage.setItem('goj-essai', '1'); localStorage.removeItem('goj-essai'); return true; } catch { return false; } };
-  // « +230 » plutôt que 237 : on arrondit vers le bas, pour ne jamais annoncer plus que la réalité.
-  const arrondi = n => n < 1000 ? Math.floor(n / 10) * 10 : Math.floor(n / 100) * 100;
-  const fr = n => arrondi(n).toLocaleString('fr-FR');
+  // Nombre exact : chaque clic s'ajoute, on le voit (le total réel de soutiens n'est jamais arrondi à la hausse).
+  const fr = n => n.toLocaleString('fr-FR');
   const parts = el => ({ el, popup: el.hasAttribute('data-popup'), bouton: el.querySelector('[data-soutien-bouton]'), nombre: el.querySelector('[data-soutien-compte]'), valeur: el.querySelector('[data-soutien-valeur]'), phrase: el.querySelector('[data-soutien-phrase]'), merci: el.querySelector('[data-soutien-merci]'), erreur: el.querySelector('[data-soutien-erreur]'), vu: false, anime: false, visible: false });
   const tous = blocs.map(parts), pop = tous.find(i => i.popup);
   let affiche = 0;  // le chiffre ne recule jamais à l'écran, même si le service répond un total un peu plus ancien
@@ -31,19 +32,19 @@
     const t0 = performance.now(), duree = 1300;
     const pas = t => {
       const k = Math.min(1, (t - t0) / duree), e = 1 - Math.pow(1 - k, 3);
-      i.valeur.textContent = (k < 1 ? Math.round(arrondi(affiche) * e) : arrondi(affiche)).toLocaleString('fr-FR');
+      i.valeur.textContent = (k < 1 ? Math.round(affiche * e) : affiche).toLocaleString('fr-FR');
       if (k < 1) requestAnimationFrame(pas); else { i.fin = true; i.el.classList.add('fini'); }  // petit rebond d'arrivée (CSS)
     };
     requestAnimationFrame(pas);
   };
   const montrer = n => {
     n = Math.max(n, affiche); affiche = n;
-    const visible = n > 0 && n >= seuil;  // jamais « +0 », même si le seuil est réglé à 0
+    const visible = n > 0;  // sans total lisible, rien ne s'affiche
     tous.forEach(i => {
       i.nombre.hidden = !visible; i.el.classList.toggle('a-chiffre', visible);
       if (!visible) return;
-      i.phrase.textContent = `+${fr(n)} personnes soutiennent déjà`;
-      i.nombre.style.setProperty('--lg', String(`+${fr(n)}`.length));  // la taille du chiffre s'adapte à sa longueur (CSS), il ne déborde jamais
+      i.phrase.textContent = `${fr(n)} vues et soutiens pour le Grand Oral de la Jeunesse`;
+      i.nombre.style.setProperty('--lg', String(fr(n).length));  // la taille du chiffre s'adapte à sa longueur (CSS), il ne déborde jamais
       if (i.fin) i.valeur.textContent = fr(n);  // décompte fini : le chiffre suit le nouveau total (ex. après un clic)
       if (!i.anime) i.valeur.textContent = calme.matches || i.visible ? fr(n) : '0';  // armé à 0 : le décompte part quand le bloc entre à l'écran
       if (i.visible) animer(i);
@@ -53,7 +54,7 @@
   const termine = (i, focus) => { i.bouton.hidden = true; i.erreur.hidden = true; i.merci.hidden = false; if (focus) i.merci.focus({ preventScroll: true }); };
   // Une réponse qui n'arrive jamais ne doit pas laisser le bouton bloqué : 8 secondes au plus.
   const delai = () => (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? { signal: AbortSignal.timeout(8000) } : {};
-  const valide = ({ n }) => { if (!Number.isFinite(n) || n < 0) throw 0; return n; };
+  const valide = ({ n, base }) => { if (!Number.isFinite(n) || n < 0 || !Number.isFinite(base) || base < 0) throw 0; return n; };  // sans « base » : ancien service, on ne montre rien
 
   const soutenir = i => {
     if (fait || enCours || lire(CLE)) return;  // un seul envoi : ni double clic, ni troisième bouton, ni mémoire qui dit déjà « soutenu »
@@ -119,10 +120,14 @@
       if (!vue) tous.forEach(i => { i.visible = true; });
       montrer(n);
       if (lire(CLE)) { fait = true; tous.forEach(i => termine(i, false)); }
-      // Sous le seuil (ou total illisible : on n'arrive pas ici) : bandeau et bas de Mission restent entièrement cachés, sans trou dans la page.
-      // Le pop-up, lui, existe quand même (sans chiffre : sa partie « nombre » est cachée par montrer()). Seuil atteint : tout apparaît, au prochain chargement.
-      if (affiche > 0 && affiche >= seuil) tous.filter(i => !i.popup).forEach(i => { i.el.hidden = false; if (vue) vue.observe(i.el); });
+      // Total illisible (on n'arrive pas ici) : bandeau et bas de Mission restent entièrement cachés, sans trou dans la page.
+      if (affiche > 0) tous.filter(i => !i.popup).forEach(i => { i.el.hidden = false; if (vue) vue.observe(i.el); });
       armer();
+      // Compteur vivant : on relit le total toutes les 60 s tant que l'onglet est visible (une lecture, pas d'écriture).
+      setInterval(() => {
+        if (document.hidden) return;
+        fetch(api, { cache: 'no-store', ...delai() }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(r => montrer(valide(r))).catch(() => {});
+      }, 60000);
     })
     .catch(() => { /* service absent ou hors ligne : rien ne s'affiche, la page n'a rien perdu */ });
 })();
