@@ -32,7 +32,7 @@
     const t0 = performance.now(), duree = 1300;
     const pas = t => {
       const k = Math.min(1, (t - t0) / duree), e = 1 - Math.pow(1 - k, 3);
-      i.valeur.textContent = (k < 1 ? Math.round(affiche * e) : affiche).toLocaleString('fr-FR');
+      i.valeur.textContent = (k < 1 ? Math.round(affiche * (.9 + .1 * e)) : affiche).toLocaleString('fr-FR');  // monte de 90 % à 100 % : jamais de « 0 » à l'écran
       if (k < 1) requestAnimationFrame(pas); else { i.fin = true; i.el.classList.add('fini'); }  // petit rebond d'arrivée (CSS)
     };
     requestAnimationFrame(pas);
@@ -46,7 +46,7 @@
       i.phrase.textContent = `+${fr(n)} personnes soutiennent déjà`;
       i.nombre.style.setProperty('--lg', String(fr(n).length));  // la taille du chiffre s'adapte à sa longueur (CSS), il ne déborde jamais
       if (i.fin) i.valeur.textContent = fr(n);  // décompte fini : le chiffre suit le nouveau total (ex. après un clic)
-      if (!i.anime) i.valeur.textContent = calme.matches || i.visible ? fr(n) : '0';  // armé à 0 : le décompte part quand le bloc entre à l'écran
+      if (!i.anime) i.valeur.textContent = fr(n);  // jamais « 0 » : si l'animation ne tourne pas (onglet en arrière-plan), la valeur finale est déjà là
       if (i.visible) animer(i);
     });
   };
