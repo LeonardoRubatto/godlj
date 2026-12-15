@@ -4,7 +4,6 @@
 # (connect-src : seulement le service du bouton et les formulaires branchés). Permissions-Policy : le site n'utilise ni caméra, ni micro, ni position, ni paiement.
 /*
   X-Frame-Options: DENY
-  X-Robots-Tag: noindex, nofollow
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://goj-soutien.rubatto-leonardo.workers.dev; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 # Images, vidéos : revérifiées chaque jour (un logo remplacé sous le même nom apparaît sous 24 h, pas un an).
@@ -17,3 +16,6 @@
 # L'adresse pages.dev de la prévisualisation ne doit jamais être indexée en concurrence du vrai domaine.
 https://:project.pages.dev/*
   X-Robots-Tag: noindex
+# Le vrai domaine ne se charge qu'en HTTPS (six mois ; ni sous-domaines, ni liste « preload », pour pouvoir revenir en arrière).
+https://grandoraldelajeunesse.fr/*
+  Strict-Transport-Security: max-age=15552000
