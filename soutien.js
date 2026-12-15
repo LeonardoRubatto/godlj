@@ -43,7 +43,7 @@
     tous.forEach(i => {
       i.nombre.hidden = !visible; i.el.classList.toggle('a-chiffre', visible);
       if (!visible) return;
-      i.phrase.textContent = `${fr(n)} vues et soutiens pour le Grand Oral de la Jeunesse`;
+      i.phrase.textContent = `+${fr(n)} personnes soutiennent déjà`;
       i.nombre.style.setProperty('--lg', String(fr(n).length));  // la taille du chiffre s'adapte à sa longueur (CSS), il ne déborde jamais
       if (i.fin) i.valeur.textContent = fr(n);  // décompte fini : le chiffre suit le nouveau total (ex. après un clic)
       if (!i.anime) i.valeur.textContent = calme.matches || i.visible ? fr(n) : '0';  // armé à 0 : le décompte part quand le bloc entre à l'écran
