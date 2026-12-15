@@ -1,22 +1,27 @@
 # Contact du GOJ — script Google à installer
 
-**Décision de Leonardo, 13 décembre 2026 : ne pas encore choisir les adresses de réception.** Les trois `adresse` de `GOJ_DESTINATIONS` dans `Code.gs` sont volontairement vides. Aucun message ne peut être envoyé pour un motif sans destinataire renseigné. Reprendre ce choix avec Leonardo avant tout branchement du site. Les adresses de contact historiques du site ne sont pas un choix de routage du script.
+**Destinataires décidés par le GOJ le 15 décembre 2026** (écrits dans `GOJ_DESTINATIONS`, en haut de `Code.gs`, et nulle part ailleurs) :
 
-Le code est prêt et testé localement ; aucun compte Google n'a été créé, aucun script déployé, aucun courriel envoyé.
+| Motif du formulaire | Boîte qui reçoit |
+|---|---|
+| `presse-partenariats` | `legrandoraldelajeunesse@gmail.com` (la boîte principale : tout ce qui n'est pas ambassadeur ni rediffusion, et la presse) |
+| `ambassadeurs` | `rejoignezlegoj@gmail.com` |
+| `rediffusion` | `rejoignezlegoj@gmail.com` |
 
-## Ce que tu peux faire maintenant sur ton compte Google
+Aucun destinataire par défaut : un motif inconnu est refusé, jamais routé quelque part. Une adresse vide ou mal formée bloque seulement le motif concerné. Orthographe : la boîte des bénévoles s'écrit `rejoignezlegoj` (36 occurrences dans les textes du GOJ) ; trois occurrences de la source disent `rejoingnezlegoj`, une faute de frappe, **non retenue**. À confirmer une fois avec le GOJ en envoyant l'essai.
 
-1. Ouvrir [Google Apps Script](https://script.google.com/), créer un projet et coller **tout le contenu de [Code.gs](Code.gs)** dans le fichier `Code.gs` de l'éditeur.
-2. Enregistrer, sélectionner **`autoriserContact`** dans la liste des fonctions et cliquer **Exécuter**. Accepter les autorisations Google d'envoi de courriels si tu souhaites donner ce droit au script. Cette fonction lit seulement le quota restant : **elle n'envoie aucun message et ne choisit aucun destinataire**. Inutile d'exécuter `doPost` à la main.
-3. Laisser les trois adresses vides pour l'instant. Le script peut rester ainsi dans le compte, prêt pour la suite. **Ne pas encore brancher les formulaires du site.**
+Le code est prêt et testé localement ; aucun compte Google n'a été créé, aucun script déployé, aucun courriel envoyé. Tant que l'adresse du script n'est pas dans `contenu/site.json`, les trois formulaires du site restent des brouillons de messagerie qui ouvrent le courriel vers les mêmes adresses : rien ne casse.
 
-## Après le choix des destinataires avec Leonardo
+**Pour le GOJ, pas à pas : [PROMPT-SETUP-CLIENT.md](PROMPT-SETUP-CLIENT.md)** (un texte à coller dans leur Claude, qui les guide dans leur compte Google).
 
-1. Renseigner une adresse par motif dans `GOJ_DESTINATIONS` : `rediffusion`, `ambassadeurs`, `presse-partenariats`. Ces adresses sont décidées côté serveur, jamais fournies par le visiteur. Une adresse vide ou invalide bloque seulement le motif concerné.
-2. **Déployer → Nouveau déploiement → Application Web** : exécuter en tant que propriétaire du script ; accès **Tout le monde / Anyone** (visiteurs déconnectés compris). Autoriser le service quand Google le demande. Si la politique du compte interdit cet accès public, le branchement ne fonctionne pas en l'état.
-3. Conserver l'URL publique `https://script.google.com/macros/s/…/exec`. Ne pas utiliser `/dev`. L'URL n'est pas un secret. Le site sera branché sur cette URL après le choix des destinataires et la mise à jour des Mentions.
-4. Après autorisation, faire un essai réel fictif par motif, dont un déconnecté de Google : arrivée dans la bonne boîte, adresse du visiteur dans **Répondre**, confirmation et texte conservé sur le site. Supprimer ensuite ces courriels d'essai.
-5. Toute modification du script publié demande ensuite **Gérer les déploiements → Modifier → Nouvelle version**. Enregistrer dans l'éditeur ne remplace pas la version publique.
+## Ce qui reste à faire avec le compte Google du GOJ
+
+1. Ouvrir [Google Apps Script](https://script.google.com/) **avec le compte propriétaire de la boîte** `legrandoraldelajeunesse@gmail.com` (c'est de là que partiront les courriels), créer un projet et coller **tout le contenu de [Code.gs](Code.gs)**.
+2. Enregistrer, choisir **`autoriserContact`**, **Exécuter**, accepter les autorisations d'envoi de courriels. Cette fonction lit seulement le quota restant : **elle n'envoie aucun message**. Inutile d'exécuter `doPost` à la main.
+3. **Déployer → Nouveau déploiement → Application Web** : exécuter en tant que **moi** (propriétaire du script) ; accès **Tout le monde / Anyone** (visiteurs déconnectés compris). Si la politique du compte interdit cet accès public, le branchement ne fonctionne pas en l'état.
+4. Conserver l'URL publique `https://script.google.com/macros/s/…/exec` (jamais `/dev`). Elle n'est pas un secret. **La renvoyer à Leonardo (Telaventis), qui la branche** dans les trois motifs de `contenu/site.json` ; personne ne partage de mot de passe ni de clé.
+5. Après branchement, un essai fictif par motif, dont un déconnecté de Google : arrivée dans la bonne boîte (voir le tableau), adresse du visiteur dans **Répondre**, confirmation et texte conservé sur le site. Supprimer ensuite ces courriels d'essai.
+6. Toute modification du script publié demande ensuite **Gérer les déploiements → Modifier → Nouvelle version**. Enregistrer dans l'éditeur ne remplace pas la version publique.
 
 ## Fonctionnement et limites
 
@@ -32,7 +37,7 @@ Quotas Google vérifiés le 13 décembre 2026 : **100 destinataires par jour ave
 
 ## Vérification sans envoi
 
-Dans le dossier de ce fichier : `node test.mjs`. Depuis la racine du dépôt GitHub : `node integration-google/test.mjs`. Les 17 contrôles utilisent de faux services Google et des adresses fictives : configuration livrée vide, autorisation sans envoi, routage, replyTo, texte intact, doublons, validation, quota et pannes. Aucun appel réseau ni courriel réel.
+Dans le dossier de ce fichier : `node test.mjs`. Depuis la racine du dépôt GitHub : `node integration-google/test.mjs`. Les 18 contrôles utilisent de faux services Google : configuration livrée (deux boîtes, trois motifs, aucune autre adresse), autorisation sans envoi, routage, replyTo, texte intact, doublons, validation, quota et pannes. Aucun appel réseau ni courriel réel.
 
 Restent non vérifiés : autorisation du vrai compte, déploiement Google, accès public déconnecté, navigation après POST dans Safari/iPhone/Instagram et réception réelle.
 

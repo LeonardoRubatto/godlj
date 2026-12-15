@@ -690,7 +690,7 @@ html:not(.anime) .bande :is(ul[aria-hidden], .relire) { display: none; }
 .echo-3 .echo-couv { margin: 0; }
 .echo-marque { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
 .echo-marque img { width: auto; height: 44px; }
-.echo-0 .echo-marque img { padding: 6px 10px; background: #fff; box-sizing: content-box; }
+.echo-0 .echo-marque img, .echo-1 .echo-marque img { padding: 6px 10px; background: #fff; box-sizing: content-box; }  /* logo sur fond foncé ou rouge : pastille blanche, lisible */
 .echo-marque p { font-size: 15px; }
 .echo-nom { font-size: 22px; font-weight: 700; letter-spacing: -.03em; }
 .echo h3 { font-size: clamp(22px, 2vw, 34px); letter-spacing: -.035em; line-height: 1.12; }

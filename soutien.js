@@ -1,8 +1,8 @@
 // Bouton « Je soutiens » : un seul script pour les trois endroits où il apparaît (bandeau de l'accueil, bas de « Notre mission », pop-up).
 // Il parle à un petit service (soutien-service/ dans le dossier du projet). Principes, expliqués dans soutien-service/LISEZ-MOI.md :
 //  - rien ne s'affiche tant que le service n'a pas répondu : jamais de bouton qui ne marche pas ;
-//  - le nombre affiché est « vues + soutiens » : le service ajoute lui-même la base de départ (720 000 vues Instagram) au total des clics ; plus de seuil depuis le 15 décembre 2026 ;
-//    si le service ne renvoie pas cette base (ancienne version non redéployée), le site ajoute la même base lui-même : un simple push suffit, jamais un « 1 » à la place de 720 000 ;
+//  - le nombre affiché est « base + soutiens » : la base de départ (40 000, demande du client du 15 décembre 2026) est lue sur la page (data-base-secours, contenu/site.json) ; plus de seuil depuis le 15 décembre 2026 ;
+//    le site retire la base annoncée par le service (n − base = soutiens réels) et ajoute la sienne : un service pas encore redéployé (ancienne base, ou pas de base du tout) ne change donc jamais le chiffre affiché ; jamais un « 1 » à la place de 40 000 ;
 //  - le nombre se rafraîchit seul toutes les 60 s tant que l'onglet est visible (compteur vivant), sans jamais reculer ;
 //  - un seul soutien compté par personne : un clic à un endroit remplace le bouton partout (bandeau, bas de Mission, pop-up) ;
 //  - le pop-up : une seule fois par visiteur, après un temps de défilement, jamais tant qu'on voit déjà le bouton dans la page ;
@@ -54,8 +54,9 @@
   const termine = (i, focus) => { i.bouton.hidden = true; i.erreur.hidden = true; i.merci.hidden = false; if (focus) i.merci.focus({ preventScroll: true }); };
   // Une réponse qui n'arrive jamais ne doit pas laisser le bouton bloqué : 8 secondes au plus.
   const delai = () => (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? { signal: AbortSignal.timeout(8000) } : {};
-  // Le service renvoie { n, base } (base déjà comprise dans n). Ancienne version du service (sans « base ») : n = soutiens seuls, le site ajoute la base de secours (même valeur, contenu/site.json).
-  const valide = ({ n, base }) => { if (!Number.isFinite(n) || n < 0) throw 0; return Number.isFinite(base) ? n : n + baseSecours; };
+  // Le service renvoie { n, base } (base déjà comprise dans n) : soutiens réels = n − base ; le site affiche SA base (contenu/site.json) + ces soutiens.
+  // Ancienne version du service (sans « base ») : n = soutiens seuls. Sans base sur la page (cas de repli), on prend n tel que le service le donne.
+  const valide = ({ n, base }) => { if (!Number.isFinite(n) || n < 0) throw 0; const reel = Number.isFinite(base) ? n - base : n; if (reel < 0) throw 0; return baseSecours ? baseSecours + reel : n; };
 
   const soutenir = i => {
     if (fait || enCours || lire(CLE)) return;  // un seul envoi : ni double clic, ni troisième bouton, ni mémoire qui dit déjà « soutenu »

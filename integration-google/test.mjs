@@ -28,12 +28,20 @@ function setup(configurer = true) {
 let n = 0;
 const test = (nom, fn) => { fn(); n++; console.log('ok :', nom); };
 test('GET ne transmet rien', () => { const { etat, ctx } = setup(); assert.match(ctx.doGet().html, /ne transmet aucun/); assert.equal(etat.envoyes.length, 0); });
-test('configuration livrée : aucune destination choisie et aucun envoi possible', () => {
-  const { etat, post, ctx } = setup(false);
-  assert.ok(Object.values(ctx.GOJ_DESTINATIONS).every(d => d.adresse === ''));
-  for (const motif of Object.keys(ctx.GOJ_DESTINATIONS)) assert.match(post({ motif }), /Contact non configuré/);
-  assert.equal(etat.envoyes.length, 0);
-  assert.equal(etat.cache.size, 0);
+test('configuration livrée : trois motifs, deux boîtes décidées par le GOJ, adresses bien formées, aucune autre', () => {
+  const { ctx } = setup(false);
+  assert.deepEqual(Object.keys(ctx.GOJ_DESTINATIONS).sort(), ['ambassadeurs', 'presse-partenariats', 'rediffusion']);
+  assert.deepEqual(Object.fromEntries(Object.entries(ctx.GOJ_DESTINATIONS).map(([m, d]) => [m, d.adresse])), {
+    rediffusion: 'rejoignezlegoj@gmail.com', ambassadeurs: 'rejoignezlegoj@gmail.com', 'presse-partenariats': 'legrandoraldelajeunesse@gmail.com' });
+  for (const d of Object.values(ctx.GOJ_DESTINATIONS)) assert.match(d.adresse, /^[^\s<>@,;]+@[^\s<>@,;]+\.[^\s<>@,;]+$/);
+  assert.equal((code.match(/@gmail\.com/g) || []).length, 3, 'les adresses ne sont écrites qu\'à un seul endroit (la table), jamais ailleurs dans le script');
+});
+test('configuration livrée, faux services Google : chaque motif part vers sa boîte, jamais vers une autre', () => {
+  const attendu = { rediffusion: 'rejoignezlegoj@gmail.com', ambassadeurs: 'rejoignezlegoj@gmail.com', 'presse-partenariats': 'legrandoraldelajeunesse@gmail.com' };
+  for (const [motif, adresse] of Object.entries(attendu)) {
+    const { etat, post } = setup(false); assert.match(post({ motif }), /<h1>Message envoyé/); assert.equal(etat.envoyes.length, 1); assert.equal(etat.envoyes[0].to, adresse);
+  }
+  const { etat, post } = setup(false); assert.match(post({ motif: 'autre' }), /Demande non envoyée/); assert.equal(etat.envoyes.length, 0);  // pas de destinataire par défaut pour un motif inconnu
 });
 test('autoriserContact prépare les droits sans envoyer de message', () => {
   const { etat, ctx } = setup(false); assert.equal(ctx.autoriserContact(), 100); assert.equal(etat.envoyes.length, 0);

@@ -1,10 +1,11 @@
 // Application Web Apps Script du GOJ. À copier dans le compte de l'association.
 // Aucun accès à Gmail : MailApp envoie seulement. Aucun journal de messages.
 var GOJ_DESTINATIONS = Object.freeze({
-  // Leonardo choisira ces adresses plus tard. Vide = aucun envoi pour ce motif.
-  rediffusion: { adresse: '', titre: 'Organiser une rediffusion' },
-  ambassadeurs: { adresse: '', titre: 'Devenir ambassadeur' },
-  'presse-partenariats': { adresse: '', titre: 'Presse et partenariats' }
+  // Routage décidé par le GOJ le 15 décembre 2026 : « tout + presse » vers la boîte principale, « ambassadeur + rediffusion » vers la boîte des bénévoles.
+  // Une adresse par motif, écrite ici et nulle part ailleurs : aucun destinataire par défaut, aucune adresse venue du navigateur. Vide ou mal formée = aucun envoi pour ce motif.
+  rediffusion: { adresse: 'rejoignezlegoj@gmail.com', titre: 'Organiser une rediffusion' },
+  ambassadeurs: { adresse: 'rejoignezlegoj@gmail.com', titre: 'Devenir ambassadeur' },
+  'presse-partenariats': { adresse: 'legrandoraldelajeunesse@gmail.com', titre: 'Presse et partenariats' }
 });
 
 // À exécuter une fois dans l'éditeur Google pour autoriser MailApp. Aucun courriel envoyé.
