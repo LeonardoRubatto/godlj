@@ -103,7 +103,7 @@ window.SalleGOJ = class {
       for (let i = 0; i < 6; i++) {
         const k = Math.max(0, Math.min(1, this.mods * 1.15 - i)); if (!k) continue;
         const a = Math.PI * (1.2 + .6 * i / 5), x = cx + Math.cos(a) * R * .3, y = cy + Math.sin(a) * R * .3, s = R * .026 * k;
-        ctx.fillStyle = '#f4f1ea'; ctx.beginPath(); ctx.ellipse(x, y, s * 1.15, s, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(x, y, s * 1.15, s, 0, 0, 7); ctx.fill();
         ctx.beginPath(); ctx.moveTo(x - s * 1.02, y + s * .3); ctx.lineTo(x - s * 1.25, y + s * 1.45); ctx.lineTo(x - s * .1, y + s * .9); ctx.fill();
       }
       const but = this.etape === 'tirage' ? 1 : 0;

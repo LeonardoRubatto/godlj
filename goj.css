@@ -1,9 +1,10 @@
+/* Le crème est retiré du site à la demande de Leonardo (15 décembre 2026) : --creme vaut désormais blanc. Ne jamais le remettre. */
 /* GOJ, troisième version. Accueil et page Notre mission. Les autres pages gardent encore directions.css et pages.css. */
 @font-face { font-family: Poppins; src: url('assets/Poppins-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: Poppins; src: url('assets/Poppins-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 :root {
   --bulle-o: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%221544.5 35.7 241.7 207.2%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M1660.6 36L1673 35.7L1684 36.4L1700 39L1719.2 45L1726 48L1745 59.8L1759 72.2L1765.5 80L1774.9 94L1778.2 101L1784 117.8L1786 134L1786.2 143L1784 161L1778.1 178L1774.7 185L1766 198.1L1760 205.5L1750 214.9L1742.2 221L1734.5 226L1720.8 233L1714 235.9L1703.6 239L1681 242.5L1669 242.9L1655.1 242L1640 239.4L1627.9 236L1611 227.9L1605 226.4L1591.9 228L1559 236L1550 236.4L1546 235.3L1544.5 232L1545.4 228L1551.2 217L1564.6 197L1567.9 189L1567.5 186L1562.6 176L1557.1 158L1556 140L1557.1 121L1562.5 103L1566.3 95L1572.5 85L1582 73.1L1592.6 63L1605.2 54L1615.6 48L1628.3 43L1641.5 39Z%22/%3E%3C/svg%3E");
-  --bleu: #1b26b2; --rouge: #e00e22; --creme: #f4f1ea; --noir: #050606; --nuit: #0c1261;
+  --bleu: #1b26b2; --rouge: #e00e22; --creme: #ffffff; --noir: #050606; --nuit: #0c1261;
   --courbe: cubic-bezier(.22, 1, .36, 1); --bord: clamp(20px, 4vw, 64px);
 }
 *, *::before, *::after { box-sizing: border-box; }
