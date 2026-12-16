@@ -25,7 +25,7 @@ Le code est prêt et testé localement ; aucun compte Google n'a été créé, a
 
 ## Fonctionnement et limites
 
-Depuis le 16 décembre 2026, le site envoie sans quitter la page (`fetch` en `no-cors`) et affiche « Message envoyé » sous le bouton. La réponse du script n'est pas lisible depuis le site : un refus (quota épuisé) ne se voit pas (l'adresse e-mail reste affichée sous le formulaire) ; une coupure réseau, elle, est annoncée et le texte conservé. Sans JavaScript, le POST HTML normal ouvre la page de confirmation de Google. Une remise au service d'envoi ne garantit pas l'arrivée dans la boîte (spam ou rejet ultérieur possibles).
+Depuis le 16 décembre 2026, le site envoie sans quitter la page (`fetch` en `no-cors`) et affiche « Bien envoyé » sous le bouton. La réponse du script n'est pas lisible depuis le site : un refus (quota épuisé) ne se voit pas (l'adresse e-mail reste affichée sous le formulaire) ; une coupure réseau, elle, est annoncée et le texte conservé. Sans JavaScript, le POST HTML normal ouvre la page de confirmation de Google. Une remise au service d'envoi ne garantit pas l'arrivée dans la boîte (spam ou rejet ultérieur possibles).
 
 MailApp permet d'envoyer, sans lire Gmail. Le courriel vient du compte propriétaire du script ; `replyTo` reprend l'adresse du visiteur. Aucun accusé automatique au visiteur, aucun tableur, aucun journal volontaire des messages. Les données passent chez Google et restent dans les courriels reçus : faire valider les Mentions, la conservation et le contact pour les droits par le GOJ.
 

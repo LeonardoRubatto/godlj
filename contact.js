@@ -49,7 +49,7 @@ document.querySelectorAll("form[data-compose]").forEach((form) => {
       const delai = typeof AbortSignal !== "undefined" && AbortSignal.timeout ? { signal: AbortSignal.timeout(20000) } : {};
       fetch(form.action, { method: "POST", mode: "no-cors", credentials: "omit", body: envoye, ...delai })
         .then(() => {
-          etat.textContent = "Message envoyé, merci !";
+          etat.textContent = "Bien envoyé";
           messageField.value = "";
           form._lastContent = null;
         })
