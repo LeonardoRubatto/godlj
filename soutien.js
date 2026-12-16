@@ -86,7 +86,7 @@
   addEventListener('keydown', e => { if (e.key === 'Tab') auClavier = true; }, true); addEventListener('pointerdown', () => { auClavier = false; }, true);
   const ouvrir = () => {
     ouvert = true; precedent = document.activeElement; ecrire(CLE_POPUP);  // « une fois » dès l'ouverture, pas seulement à la fermeture : sinon il revient sur chaque page tant qu'on ne le ferme pas
-    removeEventListener('scroll', verifier);
+    removeEventListener('scroll', verifier); document.removeEventListener('visibilitychange', verifier);
     pop.el.hidden = false; pop.visible = true; animer(pop);
     const saisie = precedent?.matches('input, textarea, select') || precedent?.isContentEditable;
     if (auClavier && !saisie) pop.el.focus({ preventScroll: true });  // préserver le curseur d'une saisie en cours, notamment sur Contact
@@ -97,7 +97,7 @@
     const max = document.documentElement.scrollHeight - innerHeight, pct = max > 0 ? scrollY / max * 100 : 0;
     const ecoule = performance.now() - t0 >= (Number(pop.el.dataset.secondes) || 0) * 1000;
     const dejaSousLesYeux = tous.some(i => !i.popup && i.visible);  // le bouton est déjà là : inutile de le doubler
-    if (pct >= (Number(pop.el.dataset.defilement) || 40) && ecoule && !document.hidden && !dejaSousLesYeux && !document.querySelector('.tete.ouvert')) ouvrir();
+    if (pct >= (Number.isFinite(Number(pop.el.dataset.defilement)) ? Number(pop.el.dataset.defilement) : 40) && ecoule && !document.hidden && !dejaSousLesYeux && !document.querySelector('.tete.ouvert')) ouvrir();
   };
   let t0 = 0;
   const armer = () => {
@@ -105,6 +105,7 @@
     if (!pop || fait || lire(CLE_POPUP) || !stockageOk()) return;
     t0 = performance.now();
     addEventListener('scroll', verifier, { passive: true });
+    document.addEventListener('visibilitychange', verifier);  // ouvert dans un onglet en arrière-plan : l'invitation attend que la page soit vue
     setTimeout(verifier, (Number(pop.el.dataset.secondes) || 0) * 1000 + 100);
   };
   if (pop) pop.el.querySelector('[data-soutien-fermer]').addEventListener('click', () => fermer(true));

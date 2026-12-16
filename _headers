@@ -4,7 +4,7 @@
 # (connect-src : seulement le service du bouton et les formulaires branchés). Permissions-Policy : le site n'utilise ni caméra, ni micro, ni position, ni paiement.
 /*
   X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://goj-soutien.rubatto-leonardo.workers.dev; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://goj-soutien.rubatto-leonardo.workers.dev https://script.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 # Images, vidéos : revérifiées chaque jour (un logo remplacé sous le même nom apparaît sous 24 h, pas un an).
 /assets/*
